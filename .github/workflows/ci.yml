@@ -1,0 +1,21 @@
+name: Calculator CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download code
+        uses: actions/checkout@v6
+
+      - name: Download python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Download pytest
+        run: pip install pytest
+
+      - name: Run tests
+        run: python test_calculator.py -v
